@@ -1,0 +1,7 @@
+interface:
+  display_name: "Desk Check"
+  short_description: "Valida critérios de aceite e casos de teste na tela real"
+  default_prompt: "Use $deskcheck para rodar os cenários dos critérios de aceite e entregar o relatório com evidências."
+
+policy:
+  allow_implicit_invocation: true

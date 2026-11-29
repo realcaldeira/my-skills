@@ -1,0 +1,7 @@
+interface:
+  display_name: "Validar mudança"
+  short_description: "Lint, tipos, testes e build com saída curta"
+  default_prompt: "Use $validar-mudanca para validar a mudança atual e corrigir o que falhar."
+
+policy:
+  allow_implicit_invocation: true

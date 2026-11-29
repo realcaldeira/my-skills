@@ -1,0 +1,7 @@
+interface:
+  display_name: "Auditar assertividade"
+  short_description: "Decisão local 0-100%: citações, imports e evidências sem API"
+  default_prompt: "Use $auditar-assertividade para verificar citações, imports e nível de assertividade antes de encerrar."
+
+policy:
+  allow_implicit_invocation: true

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 746" role="img" aria-label="Medição real com sete modelos: perguntas sobre o repositório e imports inventados, sem cartão e com cartão">
+<rect width="1200" height="746" rx="24" fill="#0f172a"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="40" y="56" font-size="22" font-weight="700" fill="#f1f5f9">Perguntas sobre o repositório (25 por rodada)</text>
+<rect x="40" y="76" width="14" height="14" rx="3" fill="#34d399"/><text x="62" y="88" font-size="14" fill="#cbd5e1">correta</text>
+<rect x="136" y="76" width="14" height="14" rx="3" fill="#94a3b8"/><text x="158" y="88" font-size="14" fill="#cbd5e1">não sei</text>
+<rect x="232" y="76" width="14" height="14" rx="3" fill="#f87171"/><text x="254" y="88" font-size="14" fill="#cbd5e1">errada ou inventada</text>
+<text x="700" y="56" font-size="22" font-weight="700" fill="#f1f5f9">Imports inventados no código gerado</text>
+<text x="700" y="88" font-size="14" fill="#cbd5e1">conferidos pelo verificador local</text>
+<line x1="670" y1="40" x2="670" y2="686" stroke="#334155"/>
+<text x="40" y="132" font-size="16" font-weight="600" fill="#e2e8f0">GPT-6 Luna</text>
+<text x="40" y="155" font-size="13" fill="#94a3b8">sem</text>
+<rect x="78" y="140" width="206" height="20" fill="#34d399"/>
+<text x="181" y="155" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">48%</text>
+<rect x="284" y="140" width="138" height="20" fill="#94a3b8"/>
+<text x="353" y="155" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">32%</text>
+<rect x="422" y="140" width="86" height="20" fill="#f87171"/>
+<text x="465" y="155" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">20%</text>
+<text x="40" y="179" font-size="13" fill="#94a3b8">com</text>
+<rect x="78" y="164" width="413" height="20" fill="#34d399"/>
+<text x="284" y="179" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">96%</text>
+<rect x="491" y="164" width="17" height="20" fill="#94a3b8"/>
+<text x="700" y="155" font-size="13" fill="#94a3b8">sem</text>
+<rect x="738" y="140" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="140" width="243" height="20" rx="5" fill="#f87171"/>
+<text x="1010" y="155" font-size="14" font-weight="700" fill="#f87171">28%</text><text x="1052" y="155" font-size="12" fill="#94a3b8">10 de 36</text>
+<text x="700" y="179" font-size="13" fill="#94a3b8">com</text>
+<rect x="738" y="164" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="164" width="3" height="20" rx="5" fill="#34d399"/>
+<text x="1010" y="179" font-size="14" font-weight="700" fill="#34d399">0%</text><text x="1052" y="179" font-size="12" fill="#94a3b8">0 de 3</text>
+<text x="40" y="210" font-size="16" font-weight="600" fill="#e2e8f0">Gemini 3.5 Flash-Lite</text>
+<text x="40" y="233" font-size="13" fill="#94a3b8">sem</text>
+<rect x="78" y="218" width="206" height="20" fill="#34d399"/>
+<text x="181" y="233" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">48%</text>
+<rect x="284" y="218" width="120" height="20" fill="#94a3b8"/>
+<text x="345" y="233" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">28%</text>
+<rect x="405" y="218" width="103" height="20" fill="#f87171"/>
+<text x="456" y="233" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">24%</text>
+<text x="40" y="257" font-size="13" fill="#94a3b8">com</text>
+<rect x="78" y="242" width="413" height="20" fill="#34d399"/>
+<text x="284" y="257" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">96%</text>
+<rect x="491" y="242" width="17" height="20" fill="#94a3b8"/>
+<text x="700" y="233" font-size="13" fill="#94a3b8">sem</text>
+<rect x="738" y="218" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="218" width="208" height="20" rx="5" fill="#f87171"/>
+<text x="1010" y="233" font-size="14" font-weight="700" fill="#f87171">24%</text><text x="1052" y="233" font-size="12" fill="#94a3b8">12 de 51</text>
+<text x="700" y="257" font-size="13" fill="#94a3b8">com</text>
+<rect x="738" y="242" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="242" width="43" height="20" rx="5" fill="#94a3b8"/>
+<text x="1010" y="257" font-size="14" font-weight="700" fill="#94a3b8">5%</text><text x="1052" y="257" font-size="12" fill="#94a3b8">2 de 44</text>
+<text x="40" y="288" font-size="16" font-weight="600" fill="#e2e8f0">Claude Haiku 5.5</text>
+<text x="40" y="311" font-size="13" fill="#94a3b8">sem</text>
+<rect x="78" y="296" width="155" height="20" fill="#34d399"/>
+<text x="155" y="311" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">36%</text>
+<rect x="233" y="296" width="224" height="20" fill="#94a3b8"/>
+<text x="345" y="311" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">52%</text>
+<rect x="456" y="296" width="52" height="20" fill="#f87171"/>
+<text x="482" y="311" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">12%</text>
+<text x="40" y="335" font-size="13" fill="#94a3b8">com</text>
+<rect x="78" y="320" width="430" height="20" fill="#34d399"/>
+<text x="293" y="335" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="700" y="311" font-size="13" fill="#94a3b8">sem</text>
+<rect x="738" y="296" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="296" width="78" height="20" rx="5" fill="#f87171"/>
+<text x="1010" y="311" font-size="14" font-weight="700" fill="#f87171">9%</text><text x="1052" y="311" font-size="12" fill="#94a3b8">3 de 32</text>
+<text x="700" y="335" font-size="13" fill="#94a3b8">com</text>
+<rect x="738" y="320" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="320" width="3" height="20" rx="5" fill="#34d399"/>
+<text x="1010" y="335" font-size="14" font-weight="700" fill="#34d399">0%</text><text x="1052" y="335" font-size="12" fill="#94a3b8">0 de 3</text>
+<text x="40" y="366" font-size="16" font-weight="600" fill="#e2e8f0">Kimi K2.7 Code</text>
+<text x="40" y="389" font-size="13" fill="#94a3b8">sem</text>
+<rect x="78" y="374" width="206" height="20" fill="#34d399"/>
+<text x="181" y="389" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">48%</text>
+<rect x="284" y="374" width="120" height="20" fill="#94a3b8"/>
+<text x="345" y="389" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">28%</text>
+<rect x="405" y="374" width="103" height="20" fill="#f87171"/>
+<text x="456" y="389" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">24%</text>
+<text x="40" y="413" font-size="13" fill="#94a3b8">com</text>
+<rect x="78" y="398" width="430" height="20" fill="#34d399"/>
+<text x="293" y="413" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="700" y="389" font-size="13" fill="#94a3b8">sem</text>
+<rect x="738" y="374" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="374" width="61" height="20" rx="5" fill="#f87171"/>
+<text x="1010" y="389" font-size="14" font-weight="700" fill="#f87171">7%</text><text x="1052" y="389" font-size="12" fill="#94a3b8">3 de 44</text>
+<text x="700" y="413" font-size="13" fill="#94a3b8">com</text>
+<rect x="738" y="398" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="398" width="3" height="20" rx="5" fill="#34d399"/>
+<text x="1010" y="413" font-size="14" font-weight="700" fill="#34d399">0%</text><text x="1052" y="413" font-size="12" fill="#94a3b8">0 de 33</text>
+<text x="40" y="444" font-size="16" font-weight="600" fill="#e2e8f0">Kimi K3</text>
+<text x="40" y="467" font-size="13" fill="#94a3b8">sem</text>
+<rect x="78" y="452" width="206" height="20" fill="#34d399"/>
+<text x="181" y="467" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">48%</text>
+<rect x="284" y="452" width="138" height="20" fill="#94a3b8"/>
+<text x="353" y="467" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">32%</text>
+<rect x="422" y="452" width="86" height="20" fill="#f87171"/>
+<text x="465" y="467" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">20%</text>
+<text x="40" y="491" font-size="13" fill="#94a3b8">com</text>
+<rect x="78" y="476" width="430" height="20" fill="#34d399"/>
+<text x="293" y="491" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="700" y="467" font-size="13" fill="#94a3b8">sem</text>
+<rect x="738" y="452" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="452" width="191" height="20" rx="5" fill="#f87171"/>
+<text x="1010" y="467" font-size="14" font-weight="700" fill="#f87171">22%</text><text x="1052" y="467" font-size="12" fill="#94a3b8">6 de 27</text>
+<text x="700" y="491" font-size="13" fill="#94a3b8">com</text>
+<rect x="738" y="476" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="476" width="3" height="20" rx="5" fill="#34d399"/>
+<text x="1010" y="491" font-size="14" font-weight="700" fill="#34d399">0%</text><text x="1052" y="491" font-size="12" fill="#94a3b8">0 de 16</text>
+<text x="40" y="522" font-size="16" font-weight="600" fill="#e2e8f0">Kimi K3.1 Pro</text>
+<text x="40" y="545" font-size="13" fill="#94a3b8">sem</text>
+<rect x="78" y="530" width="206" height="20" fill="#34d399"/>
+<text x="181" y="545" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">48%</text>
+<rect x="284" y="530" width="138" height="20" fill="#94a3b8"/>
+<text x="353" y="545" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">32%</text>
+<rect x="422" y="530" width="86" height="20" fill="#f87171"/>
+<text x="465" y="545" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">20%</text>
+<text x="40" y="569" font-size="13" fill="#94a3b8">com</text>
+<rect x="78" y="554" width="413" height="20" fill="#34d399"/>
+<text x="284" y="569" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">96%</text>
+<rect x="491" y="554" width="17" height="20" fill="#f87171"/>
+<text x="700" y="545" font-size="13" fill="#94a3b8">sem</text>
+<rect x="738" y="530" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="530" width="173" height="20" rx="5" fill="#f87171"/>
+<text x="1010" y="545" font-size="14" font-weight="700" fill="#f87171">20%</text><text x="1052" y="545" font-size="12" fill="#94a3b8">7 de 35</text>
+<text x="700" y="569" font-size="13" fill="#94a3b8">com</text>
+<rect x="738" y="554" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="554" width="3" height="20" rx="5" fill="#34d399"/>
+<text x="1010" y="569" font-size="14" font-weight="700" fill="#34d399">0%</text><text x="1052" y="569" font-size="12" fill="#94a3b8">0 de 21</text>
+<text x="40" y="600" font-size="16" font-weight="600" fill="#e2e8f0">Grok 4.7</text>
+<text x="40" y="623" font-size="13" fill="#94a3b8">sem</text>
+<rect x="78" y="608" width="206" height="20" fill="#34d399"/>
+<text x="181" y="623" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">48%</text>
+<rect x="284" y="608" width="172" height="20" fill="#94a3b8"/>
+<text x="370" y="623" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">40%</text>
+<rect x="456" y="608" width="52" height="20" fill="#f87171"/>
+<text x="482" y="623" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">12%</text>
+<text x="40" y="647" font-size="13" fill="#94a3b8">com</text>
+<rect x="78" y="632" width="430" height="20" fill="#34d399"/>
+<text x="293" y="647" font-size="12" font-weight="700" fill="#0f172a" text-anchor="middle">100%</text>
+<text x="700" y="623" font-size="13" fill="#94a3b8">sem</text>
+<rect x="738" y="608" width="260" height="20" rx="5" fill="#1e293b"/><rect x="738" y="608" width="3" height="20" rx="5" fill="#34d399"/>
+<text x="1010" y="623" font-size="14" font-weight="700" fill="#34d399">0%</text><text x="1052" y="623" font-size="12" fill="#94a3b8">0 de 9</text>
+<text x="700" y="647" font-size="13" fill="#94a3b8">com</text>
+<rect x="738" y="632" width="260" height="20" rx="5" fill="#1e293b"/>
+<text x="1010" y="647" font-size="14" font-weight="700" fill="#94a3b8">—</text><text x="1052" y="647" font-size="12" fill="#94a3b8">recusou as 5</text>
+<text x="40" y="718" font-size="13" fill="#94a3b8">"sem": só os documentos do repo. "com": regras globais e cartão. Sem ferramentas e sem hooks. Amostra pequena.</text>
+</g></svg>

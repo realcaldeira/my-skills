@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 560" role="img" aria-label="Estimativas da revisão independente, 11ª rodada (02/12/2026): nota geral 89% com hooks e 75% só com regras e cartão; alucinação 98%; assertividade 92%; economia de token 85%. Chance por tipo de tarefa da 10ª rodada">
+<rect width="1200" height="560" rx="24" fill="#0f172a"/>
+<g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+<text x="40" y="56" font-size="22" font-weight="700" fill="#f1f5f9">Com hooks e sem hooks</text>
+<rect x="40" y="76" width="14" height="14" rx="3" fill="#34d399"/><text x="62" y="88" font-size="14" fill="#cbd5e1">hooks funcionando</text><rect x="210" y="76" width="14" height="14" rx="3" fill="#64748b"/><text x="232" y="88" font-size="14" fill="#cbd5e1">só regras e cartão</text>
+<text x="40" y="124" font-size="16" fill="#e2e8f0">Nota geral</text>
+<rect x="40" y="134" width="330" height="16" rx="8" fill="#1e293b"/><rect x="40" y="134" width="294" height="16" rx="8" fill="#34d399"/><text x="384" y="148" font-size="16" font-weight="700" fill="#34d399">89%</text>
+<rect x="40" y="156" width="330" height="16" rx="8" fill="#1e293b"/><rect x="40" y="156" width="248" height="16" rx="8" fill="#64748b"/><text x="384" y="170" font-size="16" font-weight="700" fill="#94a3b8">75%</text>
+<text x="40" y="224" font-size="16" fill="#e2e8f0">Reduzir alucinação</text>
+<rect x="40" y="234" width="330" height="16" rx="8" fill="#1e293b"/><rect x="40" y="234" width="323" height="16" rx="8" fill="#34d399"/><text x="384" y="248" font-size="16" font-weight="700" fill="#34d399">98%</text>
+<rect x="40" y="256" width="330" height="16" rx="8" fill="#1e293b"/><rect x="40" y="256" width="280" height="16" rx="8" fill="#64748b"/><text x="384" y="270" font-size="16" font-weight="700" fill="#94a3b8">85%</text>
+<text x="40" y="324" font-size="16" fill="#e2e8f0">Assertividade</text>
+<rect x="40" y="334" width="330" height="16" rx="8" fill="#1e293b"/><rect x="40" y="334" width="304" height="16" rx="8" fill="#34d399"/><text x="384" y="348" font-size="16" font-weight="700" fill="#34d399">92%</text>
+<rect x="40" y="356" width="330" height="16" rx="8" fill="#1e293b"/><rect x="40" y="356" width="264" height="16" rx="8" fill="#64748b"/><text x="384" y="370" font-size="16" font-weight="700" fill="#94a3b8">80%</text>
+<text x="40" y="424" font-size="16" fill="#e2e8f0">Economia de token</text>
+<rect x="40" y="434" width="330" height="16" rx="8" fill="#1e293b"/><rect x="40" y="434" width="280" height="16" rx="8" fill="#34d399"/><text x="384" y="448" font-size="16" font-weight="700" fill="#34d399">85%</text>
+<rect x="40" y="456" width="330" height="16" rx="8" fill="#1e293b"/><rect x="40" y="456" width="198" height="16" rx="8" fill="#64748b"/><text x="384" y="470" font-size="16" font-weight="700" fill="#94a3b8">60%</text>
+<line x1="480" y1="40" x2="480" y2="520" stroke="#334155"/>
+<text x="520" y="56" font-size="22" font-weight="700" fill="#f1f5f9">Modelo pequeno por tipo de tarefa</text>
+<text x="520" y="88" font-size="14" fill="#cbd5e1">chance estimada de terminar correta e validada, com os hooks (10ª rodada)</text>
+<text x="520" y="137" font-size="15" fill="#e2e8f0">Lint, análise estática e tipagem</text><rect x="770" y="124" width="300" height="16" rx="8" fill="#1e293b"/><rect x="770" y="124" width="294" height="16" rx="8" fill="#34d399"/><text x="1082" y="137" font-size="15" font-weight="700" fill="#34d399">98%</text>
+<text x="520" y="187" font-size="15" fill="#e2e8f0">Bug localizado</text><rect x="770" y="174" width="300" height="16" rx="8" fill="#1e293b"/><rect x="770" y="174" width="246" height="16" rx="8" fill="#34d399"/><text x="1082" y="187" font-size="15" font-weight="700" fill="#34d399">82%</text>
+<text x="520" y="237" font-size="15" fill="#e2e8f0">Testes unitários</text><rect x="770" y="224" width="300" height="16" rx="8" fill="#1e293b"/><rect x="770" y="224" width="225" height="16" rx="8" fill="#34d399"/><text x="1082" y="237" font-size="15" font-weight="700" fill="#34d399">75%</text>
+<text x="520" y="287" font-size="15" fill="#e2e8f0">Tela ou handler novo</text><rect x="770" y="274" width="300" height="16" rx="8" fill="#1e293b"/><rect x="770" y="274" width="165" height="16" rx="8" fill="#fbbf24"/><text x="1082" y="287" font-size="15" font-weight="700" fill="#fbbf24">55%</text>
+<text x="520" y="337" font-size="15" fill="#e2e8f0">A partir de um design</text><rect x="770" y="324" width="300" height="16" rx="8" fill="#1e293b"/><rect x="770" y="324" width="120" height="16" rx="8" fill="#f87171"/><text x="1082" y="337" font-size="15" font-weight="700" fill="#f87171">40%</text>
+<text x="520" y="387" font-size="15" fill="#e2e8f0">Mais de 3 pastas</text><rect x="770" y="374" width="300" height="16" rx="8" fill="#1e293b"/><rect x="770" y="374" width="66" height="16" rx="8" fill="#f87171"/><text x="1082" y="387" font-size="15" font-weight="700" fill="#f87171">22%</text>
+<text x="520" y="437" font-size="15" fill="#e2e8f0">Refatoração</text><rect x="770" y="424" width="300" height="16" rx="8" fill="#1e293b"/><rect x="770" y="424" width="30" height="16" rx="8" fill="#f87171"/><text x="1082" y="437" font-size="15" font-weight="700" fill="#f87171">10%</text>
+<text x="520" y="487" font-size="15" fill="#e2e8f0">Contrato de API não visto</text><rect x="770" y="474" width="300" height="16" rx="8" fill="#1e293b"/><rect x="770" y="474" width="15" height="16" rx="8" fill="#f87171"/><text x="1082" y="487" font-size="15" font-weight="700" fill="#f87171">5%</text>
+<text x="520" y="532" font-size="13" fill="#94a3b8">Verde: fica no modelo pequeno. Amarelo: subir o esforço. Vermelho: trocar de modelo.</text>
+<text x="40" y="505" font-size="12" fill="#64748b">11ª rodada, 02/12/2026. Eixos de "só regras e cartão": 9ª rodada.</text></g></svg>

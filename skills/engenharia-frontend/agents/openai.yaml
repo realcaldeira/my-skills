@@ -1,0 +1,7 @@
+interface:
+  display_name: "Engenharia de front-end"
+  short_description: "Fatos do repo primeiro; depois componente, estado, acessibilidade e teste"
+  default_prompt: "Use $engenharia-frontend para criar ou alterar este código de front-end seguindo o padrão do repositório."
+
+policy:
+  allow_implicit_invocation: true

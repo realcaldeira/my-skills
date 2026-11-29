@@ -1,0 +1,7 @@
+interface:
+  display_name: "Entregar (Commit, Push e PR)"
+  short_description: "Confere diff, identidade, commit, push e abertura de PR"
+  default_prompt: "Use $entregar para validar o diff, commitar e enviar com a identidade e base corretas."
+
+policy:
+  allow_implicit_invocation: true

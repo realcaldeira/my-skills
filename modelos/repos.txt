@@ -1,0 +1,2 @@
+nome-do-pacote-no-package.json chave-do-cartao
+NomeDaSolucao.slnx outra-chave

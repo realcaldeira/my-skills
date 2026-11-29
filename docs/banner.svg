@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 340" role="img" aria-label="my-skills: skills, hooks e validadores para agentes de código">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0f172a"/>
+      <stop offset="1" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="ac" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#34d399"/>
+      <stop offset="1" stop-color="#60a5fa"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="340" rx="24" fill="url(#bg)"/>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="15" fill="#475569">
+    <text x="760" y="70">$ validate.sh quick</text>
+    <text x="760" y="98" fill="#34d399">OK     prettier</text>
+    <text x="760" y="126" fill="#34d399">OK     eslint</text>
+    <text x="760" y="154" fill="#f87171">FALHOU typecheck</text>
+    <text x="760" y="182" fill="#94a3b8">  src/api.ts:42 TS2339</text>
+    <text x="760" y="210" fill="#34d399">OK     imports</text>
+    <text x="760" y="252" fill="#fbbf24">RESULTADO: FALHOU</text>
+  </g>
+  <rect x="728" y="36" width="424" height="244" rx="14" fill="none" stroke="#334155" stroke-width="1.5"/>
+  <g font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif">
+    <text x="64" y="118" font-size="64" font-weight="800" fill="#f8fafc">my-skills</text>
+    <rect x="66" y="140" width="150" height="6" rx="3" fill="url(#ac)"/>
+    <text x="64" y="196" font-size="24" fill="#cbd5e1">Skills, hooks e validadores para</text>
+    <text x="64" y="228" font-size="24" fill="#cbd5e1">agentes de código com modelos pequenos.</text>
+    <text x="64" y="282" font-size="18" fill="#94a3b8">Fatos conferidos · erro em arquivo:linha · nada inventado</text>
+  </g>
+</svg>

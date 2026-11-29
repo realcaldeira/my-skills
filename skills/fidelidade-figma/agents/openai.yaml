@@ -1,0 +1,7 @@
+interface:
+  display_name: "Fidelidade ao Figma"
+  short_description: "Implementa ou audita telas contra o design usando tokens do repo"
+  default_prompt: "Use $fidelidade-figma para comparar ou implementar esta tela fiel ao design."
+
+policy:
+  allow_implicit_invocation: true

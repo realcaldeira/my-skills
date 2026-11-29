@@ -1,0 +1,7 @@
+interface:
+  display_name: "Spec-Driven"
+  short_description: "Conduz fases spec, plan, tasks, implement test-first e close"
+  default_prompt: "Use $spec-driven para conduzir a fase solicitada seguindo specs/README.md do repositório."
+
+policy:
+  allow_implicit_invocation: true

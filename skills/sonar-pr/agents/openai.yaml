@@ -1,0 +1,7 @@
+interface:
+  display_name: "Sonar no PR"
+  short_description: "Consulta quality gate, issues, cobertura e corrige por regra"
+  default_prompt: "Use $sonar-pr para verificar o status do Sonar no PR e corrigir issues sem silenciar regras."
+
+policy:
+  allow_implicit_invocation: true
