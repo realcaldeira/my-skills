@@ -1,51 +1,71 @@
 ---
 name: auditar-assertividade
-description: Motor local de decisão fechada e auditoria de assertividade (zero API externa, zero terceiros) — calcula score 0-100%, verifica citações arquivo:linha contra o disco, valida imports contra package.json e sistema de arquivos, confere coerência entre afirmação e evidência e aplica checklist binário SIM/NÃO antes de entregar. Use sempre que precisar checar se há alucinação, auditar uma mudança sensível, validar um plano técnico ou confirmar o nível de assertividade antes de responder.
-compatibility: Requer Node.js e git. Funciona 100% offline, sem API externa e sem pacotes de terceiros.
+description: Auditoria de assertividade antes de entregar - confere no disco cada citação arquivo:linha, cada import novo contra package.json, arquivos e aliases, a coerência entre o que a resposta afirma e o que foi rodado, e a higiene do diff; aplica um checklist SIM/NÃO e dá uma nota 0-100%. Use sempre que precisar checar se há alucinação, auditar uma mudança sensível, validar um plano técnico ou confirmar o nível de assertividade antes de responder.
 ---
 
-# Auditar assertividade (Decisão Local)
+# Auditar assertividade
 
-Use esta skill para reduzir alucinação ao mínimo com verificação objetiva e protocolo de decisão fechada, 100% local (sem API externa e sem dependências de terceiros).
+Você confere com as suas próprias ferramentas (`rg`, leitura de arquivo, `git diff`). Nada aqui usa API externa.
 
-## 1. Motor determinístico local
+Atalho opcional: se a pasta `~/.my-skills-extras` existir, `node ~/.my-skills-extras/auditar-assertividade/decide.mjs evaluate-turn --response "<resumo final>"` faz as quatro conferências abaixo de uma vez e imprime `DECISAO_LOCAL`.
 
-Rode a partir da raiz do repositório:
+## 1. As quatro conferências
 
-```sh
-node ~/.codex/skills/auditar-assertividade/scripts/decide.mjs check-imports
-node ~/.codex/skills/auditar-assertividade/scripts/decide.mjs evaluate-turn --response "<resumo final>"
-```
+### Citações (crítico)
 
-O mesmo script existe em `~/.claude/skills/` e `~/.agents/skills/`.
+Para cada `arquivo:linha` que a sua resposta cita:
+- o arquivo existe (`ls <arquivo>`);
+- a linha existe: o arquivo tem pelo menos essa quantidade de linhas e o trecho dela é o que você diz (`sed -n '<linha>p' <arquivo>`).
 
-### O que o motor verifica automaticamente
+Citação que não confere: corrija ou tire da resposta.
 
-| Gate | O que confere | Efeito |
-|---|---|---|
-| `G1_CITACAO` | Toda citação `arquivo:linha` existe no disco e a linha está dentro do arquivo | Falha → `BLOQUEADO` (-35 pts) |
-| `G2_IMPORT` | Todo `import`/`require` adicionado resolve no disco ou está em `package.json` | Pacote/arquivo fantasma → `BLOQUEADO` (-35 pts); transitivo → `ATENCAO` (-15 pts) |
-| `G3_EVIDENCIA` | Afirmação de "passou/validado" exige linha `RESULTADO:` do validador ou aviso explícito de `NÃO VERIFICADO` | Sem prova → `ATENCAO` (-15 pts) |
-| `G4_HIGIENE` | Supressão de regra (`eslint-disable`, `@ts-ignore`, `as any`, `NOSONAR`, `#pragma`), `.only`, `debugger`/`console.log`, conflito git | Crítico → `BLOQUEADO`; Alto → `ATENCAO` |
+### Imports novos (crítico)
 
-Saída:
-- `DECISAO_LOCAL: APROVADO | ATENCAO | BLOQUEADO`
-- `ASSERTIVIDADE: <0-100>% (ALTO | MEDIO | BAIXO)`
+Para cada `import` ou `require` que você adicionou (`git diff -U0`, linhas com `+`):
 
-Se sair `BLOQUEADO`, **não entregue**: corrija cada achado listado e rode novamente.
+| Tipo | Prova de que existe |
+|---|---|
+| Relativo (`./`, `../`) | o arquivo existe com uma das extensões do repo, ou a pasta tem `index` |
+| Alias (`@/`, `~/`, `@app/...`) | o alias está em `paths` ou `baseUrl` do `tsconfig.json`/`jsconfig.json`, ou em alias de config (`jest.config` `moduleNameMapper`, `rsbuild`, `webpack`, `vite`, `module-federation` `remotes`), e o arquivo existe no destino |
+| Pacote | está em `dependencies`, `devDependencies` ou `peerDependencies` do `package.json` mais próximo, ou é módulo nativo do Node |
+| Módulo virtual | existe `declare module '<nome>'` em um `.d.ts` do repo |
 
-## 2. Protocolo de decisão fechada (antes de editar ou concluir)
+Sem nenhuma prova: o import é inventado. Troque pelo que existe ou pergunte. Pacote que está em `node_modules` mas não no `package.json` é dependência transitiva: avise, e só use se o repo já usa do mesmo jeito.
 
-Para tarefas que mudam contrato de API, arquitetura, regras de negócio, testes críticos ou mais de 3 arquivos, responda mentalmente (e registre se houver dúvida) estas 5 perguntas binárias — **cada `SIM` exige evidência `arquivo:linha` vista nesta sessão; sem evidência, a resposta vira `NÃO`**:
+### Evidência (alto)
 
-1. **Alvo real?** Todos os arquivos, símbolos, rotas e props que vou usar foram abertos nesta sessão (`rg` / `sed -n`)? (`SIM` + `arquivo:linha` | `NÃO` → abrir antes)
-2. **Contrato real?** Campos de API, tipos, enums e eventos batem com o contrato/schema/código real, sem campo chutado? (`SIM` + `arquivo:linha` | `NÃO` → conferir ou perguntar)
-3. **Padrão do repo?** A solução usa o design system, camada, biblioteca e pasta exigidos pelo cartão/skill do repositório? (`SIM` | `NÃO` → ajustar)
-4. **Escopo mínimo?** A mudança toca só no que foi pedido, sem refatorar nem formatar código alheio? (`SIM` | `NÃO` → reduzir)
-5. **Prova executada?** O validador (`validate.sh`) rodou depois da última edição e mostrou `RESULTADO: OK` (ou declarei literalmente o que ficou `NÃO VERIFICADO`)? (`SIM` | `NÃO` → rodar ou declarar)
+Se a resposta diz "passou", "validado" ou "testes ok", ela tem a linha `RESULTADO:` da skill `validar-mudanca` ou diz com todas as letras o que ficou `NÃO VERIFICADO`.
 
-## 3. Regra de confiança calibrada
+### Higiene do diff
 
-- **ALTO (90–100%)**: todos os gates verdes, `RESULTADO: OK` no validador, zero suposição.
-- **MEDIO (60–89%)**: algum item `NÃO VERIFICADO` ou aviso menor; declare exatamente o que ficou sem verificar.
-- **BAIXO (< 60%) ou `BLOQUEADO`**: há alucinação, falha de validação ou dado faltante; pare, corrija ou pergunte ao usuário em uma linha.
+- Crítico: `.only`, `fit`, `fdescribe`, marca de conflito (`<<<<<<<`, `>>>>>>>`).
+- Alto: `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `as any`, `NOSONAR`, `#pragma warning disable`.
+- Médio: `debugger` ou `console.log` fora de teste.
+
+## 2. Nota
+
+Comece em 100. Cada achado crítico tira 35, alto tira 15, médio tira 5.
+
+- `BLOQUEADO`: algum crítico, ou nota abaixo de 60. Não entregue: corrija e confira de novo.
+- `ATENCAO`: algum alto ou médio. Entregue dizendo o que ficou.
+- `APROVADO`: nada achado.
+
+Escreva na resposta: `DECISAO_LOCAL: <decisão> | ASSERTIVIDADE: <nota>%`.
+
+## 3. Checklist antes de mudança grande
+
+Para mudança de contrato de API, arquitetura, regra de negócio, teste crítico ou mais de 3 arquivos, responda SIM ou NÃO. Cada SIM precisa de `arquivo:linha` visto nesta sessão; sem isso, vira NÃO.
+
+1. **Alvo real?** Todo arquivo, símbolo, rota e prop que vou usar foi aberto nesta sessão.
+2. **Contrato real?** Campos, tipos e enums batem com o contrato ou o código, sem campo chutado.
+3. **Padrão do repo?** Uso o design system, a camada, a biblioteca e a pasta que o repo usa.
+4. **Escopo mínimo?** Toco só no que foi pedido, sem refatorar nem formatar o resto.
+5. **Prova executada?** A skill `validar-mudanca` rodou depois da última edição, ou declarei o que ficou `NÃO VERIFICADO`.
+
+Algum NÃO: resolva antes de editar ou de concluir.
+
+## 4. Confiança
+
+- Alta (90 a 100%): tudo conferido e `RESULTADO: OK`.
+- Média (60 a 89%): algo `NÃO VERIFICADO` ou aviso menor; diga o quê.
+- Baixa (abaixo de 60%) ou `BLOQUEADO`: pare, corrija ou pergunte em uma linha.

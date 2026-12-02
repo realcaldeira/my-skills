@@ -10,13 +10,7 @@ compatibility: Requer curl e, para ler o CI, gh ou az. A API exige SONAR_TOKEN n
 
 Procure no repo, nesta ordem: `sonar-project.properties`, o arquivo de configuração do pipeline (`.github/workflows/`, `azure-pipelines.yml`) e `~/.config/agent-skills/contexto.md`, se existir. Anote a chave do projeto, a organização, as exclusões e se o gate bloqueia o pipeline. Leia as exclusões antes de corrigir ou testar um arquivo: arquivo excluído não conta.
 
-## 0. Um comando para o resultado
-
-```sh
-~/.codex/skills/sonar-pr/scripts/sonar.sh <projectKey> <número do PR> [host]
-```
-
-Com `SONAR_TOKEN` no ambiente, traz o gate e as condições que falharam, as medidas do código novo, as issues agrupadas por regra em `arquivo:linha mensagem` e os hotspots, e termina em `RESULTADO: GATE OK` ou `GATE FALHOU`. Sem token ele sai com `NÃO VERIFICADO`: siga para as outras fontes abaixo e nunca relate resultado que você não leu. Se o usuário colar ou salvar as respostas da API, rode `sonar.sh --from-dir <pasta>`.
+Atalho opcional: se a pasta `~/.my-skills-extras` existir, `~/.my-skills-extras/sonar-pr/sonar.sh <projectKey> <número do PR> [host]` faz o passo 1 de uma vez e termina em `RESULTADO: GATE OK` ou `GATE FALHOU`.
 
 Antes de corrigir, abra `references/regras.md` (nesta skill): tabela regra → correção para as regras mais comuns e para cada condição do gate.
 
@@ -24,8 +18,8 @@ Antes de corrigir, abra `references/regras.md` (nesta skill): tabela regra → c
 
 - Cada issue listada foi corrigida ou tem motivo escrito para ficar.
 - Nenhum `NOSONAR`, exclusão nova ou limiar alterado.
-- `validate.sh full` rodou depois da última correção.
-- O gate só é dito "passou" depois de lido de novo no pipeline ou pelo `sonar.sh`. Até lá, escreva "aguardando nova análise".
+- A skill `validar-mudanca` rodou no modo completo depois da última correção.
+- O gate só é dito "passou" depois de lido de novo no pipeline ou pela API. Até lá, escreva "aguardando nova análise".
 
 ## 1. Descobrir o resultado (nesta ordem)
 

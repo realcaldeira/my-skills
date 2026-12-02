@@ -1,18 +1,29 @@
 ---
 name: engenharia-frontend
 description: Guia de engenharia de software para front-end (React e TypeScript, vale para outros frameworks) que começa por fatos do repositório - biblioteca de estilo, dados, estado, rotas, formulário, i18n e testes lidos do package.json - e segue por componente, estado, acessibilidade, teste e desempenho, sem inventar biblioteca nem padrão. Use ao criar ou alterar tela, componente, hook, formulário, estilo ou teste de front-end, ao revisar código de front-end, ou quando pedirem "cria um componente", "faz essa tela", "refatora esse hook", "revisa esse front".
-compatibility: Requer jq para o script de detecção.
 ---
 
 # Engenharia de front-end
 
 ## 1. Fatos antes de código
 
-```sh
-~/.codex/skills/engenharia-frontend/scripts/stack.sh
-```
+Leia o `package.json` (`dependencies`, `devDependencies`, `scripts`) e anote, por categoria, o que está instalado. Onde não houver nada, escreva `NÃO instalado`:
 
-O mesmo script existe em `~/.claude/skills/` e `~/.agents/skills/`. Ele lista o que está instalado por categoria e escreve `NÃO instalado` onde não há nada. Regra: só importe biblioteca que apareceu na saída. Se o repo tem cartão (`AGENTS.override.md`), o cartão vale mais que este guia.
+| Categoria | Procure por |
+|---|---|
+| Framework e build | `react`, `vue`, `@angular/core`, `next`; `vite`, `@rsbuild/core`, `webpack`, `@rspack/core` |
+| Estilo | `styled-components`, `@emotion/styled`, `@stitches/react`, `tailwindcss`, `sass` |
+| Componentes | `@mui/material`, `antd`, `@chakra-ui/react`, `@radix-ui/*`, pacote do design system da empresa |
+| Dados do servidor e estado | `@tanstack/react-query`, `swr`, `@apollo/client`; `@reduxjs/toolkit`, `zustand`, `jotai` |
+| Rotas, formulário e validação | `react-router-dom`; `react-hook-form`, `formik`; `zod`, `yup` |
+| i18n e http | `react-intl`, `i18next`; `axios`, `ky` |
+| Teste | `jest`, `vitest`, `@testing-library/react`, `msw`, `cypress`, `@playwright/test` |
+
+Depois confira no `tsconfig.json` os valores de `strict`, `strictNullChecks` e os aliases em `paths`, e se os testes usam `.test.` ou `.spec.` (`rg --files src -g '*.test.*' | head -3`).
+
+Regra: só importe biblioteca que apareceu nessa lista. Se existir uma skill ou cartão deste repositório, ele vale mais que este guia.
+
+Atalho opcional: se a pasta `~/.my-skills-extras` existir, `~/.my-skills-extras/engenharia-frontend/stack.sh` imprime essa lista.
 
 Depois ache um vizinho do mesmo tipo e copie o padrão dele:
 
@@ -48,7 +59,7 @@ rg -l "<termo do domínio>" src -g '*.tsx' | head -n 5
 
 ## 5. Teste
 
-- Teste ao lado do arquivo, com o sufixo que o repo usa (o script mostra se é `.test.` ou `.spec.`).
+- Teste ao lado do arquivo, com o sufixo que o repo usa (`.test.` ou `.spec.`, visto no passo 1).
 - Teste comportamento visto pelo usuário: busque por papel e nome (`getByRole`), interaja como o usuário, verifique o que aparece.
 - Cubra o caminho feliz, vazio, erro e a regra de negócio. Simule a rede na fronteira, não o componente.
 - Use o utilitário de renderização do repo, se existir, em vez de montar provedores à mão.
@@ -59,4 +70,4 @@ Meça antes. Divida código por rota, evite recriar objetos e funções passados
 
 ## 7. Fechar
 
-Valide com `validar-mudanca` no modo `quick`; `full` só quando pedirem commit, PR ou validação completa. Diga o que ficou sem verificar.
+Valide pela skill `validar-mudanca` no modo rápido; o completo só quando pedirem commit, PR ou validação completa. Diga o que ficou sem verificar.

@@ -1,7 +1,0 @@
-interface:
-  display_name: "Validar Figma"
-  short_description: "QA visual objetivo comparando estilos computados contra o Figma"
-  default_prompt: "Use $validar-figma para medir a tela real contra o frame do Figma e gerar o relatório de divergências."
-
-policy:
-  allow_implicit_invocation: true

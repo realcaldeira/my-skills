@@ -25,7 +25,13 @@ Suba o projeto pelo comando documentado ou use a URL que o usuário mandar. No n
 
 ## 4. Comparar e corrigir
 
-Meça com a skill `validar-figma`. Compare região por região, nunca a página inteira de uma vez:
+Meça no navegador do agente, região por região, nunca a página inteira de uma vez. Para cada região, rode na página (troque o seletor por um estável: `data-testid`, `id`, papel ou texto; nunca classe com hash):
+
+```js
+(() => { const e = document.querySelector('[data-testid="..."]'); if (!e) return 'não encontrado'; const c = getComputedStyle(e), b = e.getBoundingClientRect(); return JSON.stringify({ w: b.width, h: b.height, padding: c.padding, gap: c.gap, bg: c.backgroundColor, border: c.border, radius: c.borderRadius, shadow: c.boxShadow, color: c.color, font: [c.fontFamily, c.fontSize, c.fontWeight, c.lineHeight], text: e.innerText.trim().slice(0, 80) }); })()
+```
+
+Esse trecho precisa de navegador que execute JavaScript na página (navegador do agente ou MCP de navegador; veja a skill `testar-em-tela`). Só com print do Chrome sem janela, a medição sai como `NÃO VERIFICADO` e você compara só pelo olho, dizendo isso. Converta `rgb(...)` para hex antes de comparar com o Figma e anote na tabela:
 
 | Elemento | Figma | Tela | Ação |
 |---|---|---|---|
@@ -42,15 +48,22 @@ Corrija, capture de novo e repita até sobrar só diferença aceita ou que depen
 
 ## Antes de dizer "está igual"
 
-```sh
-~/.codex/skills/fidelidade-figma/scripts/raw-values.sh
-```
+Procure valor cru nas linhas que você adicionou (`git diff -U0`, linhas com `+`, em `.css`, `.scss`, `.ts`, `.tsx`, `.js`, `.jsx`, fora de testes, stories e arquivos de tema ou tokens):
 
-Lista, em `arquivo:linha`, cor, medida e fonte escritas em valor cru nas linhas adicionadas. Cada achado vira token do design system ou ganha um motivo escrito ("não existe token para X").
+| Tipo | Como aparece |
+|---|---|
+| Cor | `#fff`, `#1a2b3c`, `rgb(`, `rgba(`, `hsl(` |
+| Medida | `margin`, `padding`, `gap`, `font-size`, `line-height`, `border-radius`, `width`, `height`, `top`, `left` com número em `px`, `rem`, `em`, `vh`, `vw` (menos `0`, `1px` e `100%`) |
+| Fonte | `font-family` ou `fontFamily` sem `var(` nem `theme` |
+| Sem unidade | `line-height`, `font-weight`, `z-index` com número solto |
+
+Cada achado vira token do design system ou ganha um motivo escrito ("não existe token para X").
+
+Atalho opcional: se a pasta `~/.my-skills-extras` existir, `~/.my-skills-extras/fidelidade-figma/raw-values.sh` faz essa busca e termina em `RESULTADO: OK` ou `REVISAR`.
 
 Só afirme fidelidade com os três itens:
-1. Medição da skill `validar-figma` sem diferença fora da tolerância.
-2. `raw-values.sh` com `RESULTADO: OK`, ou cada valor cru justificado.
+1. Cada região medida na tela, sem diferença fora da tolerância.
+2. Nenhum valor cru nas linhas adicionadas, ou cada um justificado.
 3. Estados conferidos: padrão, hover, foco, desabilitado, carregando, vazio, erro e as larguras que o design define.
 
 Tolerâncias, salvo regra do repo: tamanho, posição e espaçamento até 1px; cor, fonte, peso, altura de linha, raio e texto literal exatos. O que você não mediu sai como "não verificado", nunca como "igual".

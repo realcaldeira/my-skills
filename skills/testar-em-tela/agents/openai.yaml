@@ -1,0 +1,7 @@
+interface:
+  display_name: "Testar em tela"
+  short_description: "Sobe o app, testa o pedido no navegador e corrige"
+  default_prompt: "Use $testar-em-tela para subir a aplicação, testar o que foi pedido na tela e corrigir o que falhar."
+
+policy:
+  allow_implicit_invocation: true
