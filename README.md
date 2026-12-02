@@ -327,7 +327,9 @@ Depois, reinicie o agente e, no Codex, aprove os hooks em `/hooks`. Pode rodar d
 
 ### Cartão de repo
 
-O cartão é o que impede o modelo de inventar. Ele chega ao agente pelo hook de início de sessão: é gerado na hora, a partir do repositório e de `~/.config/agent-skills/`, e entra como contexto. Nada é escrito dentro do repositório de trabalho. Sem os extras, o mesmo papel é de uma skill privada do repositório (uma pasta em `~/.config/agent-skills/skills/` cuja descrição cita o repo), escrita a partir de `extras/modelos/cartao.md`.
+O cartão é o que impede o modelo de inventar. Ele fica em `~/.config/agent-skills/cartoes/<chave>.md`, escrito a partir de `extras/modelos/cartao.md`, e nada é gravado dentro do repositório de trabalho. Chega ao agente de dois jeitos:
+- **Só com skills:** a skill privada do repositório (uma pasta em `~/.config/agent-skills/skills/` cuja descrição cita o repo) manda o agente ler o cartão antes de editar e traz, em texto, a lista "Antes de terminar" com as regras do repo que o validador conferia.
+- **Com os extras:** o hook de início de sessão gera o cartão na hora e o entrega como contexto.
 
 Ele tem duas partes:
 - gerada: scripts e versões lidos do `package.json` no início da sessão, então não envelhece;
