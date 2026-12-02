@@ -7,7 +7,9 @@ description: Valida uma mudança de código rodando os comandos do próprio repo
 
 Você roda os comandos do próprio repositório, lê só os erros e termina com uma linha `RESULTADO:`. Sem essa linha, não diga que passou.
 
-Atalho opcional: se a pasta `~/.my-skills-extras` existir, `~/.my-skills-extras/validar-mudanca/validate.sh quick` (ou `full`) faz todo o roteiro abaixo com saída curta. Sem ela, siga os passos.
+## Ir até o fim
+
+Pedido de fazer é pedido de terminar. Não pare no meio para perguntar "quer que eu continue?" ou "posso seguir?": valide, corrija e, se o pedido citar tela, siga para a skill `testar-em-tela`. Só pare por dado que não existe no repositório, pelo mesmo erro duas vezes ou antes de gravar fora da máquina (push, PR, deploy) sem pedido; nesse caso, escreva uma linha começando com `Parei porque:` com o motivo e o que falta.
 
 ## 1. O que mudou
 
@@ -37,6 +39,7 @@ npx jest --findRelatedTests <arquivos de src> --passWithNoTests > "$L/jest.log" 
 ```
 
 - Sem o script `typecheck`: `npx tsc --noEmit` no lugar de `npm run -s typecheck`.
+- Se o script `test` do repo define variáveis (ex.: `cross-env BABEL_ENV=test jest`), troque `npx jest` por `npm test --` com os mesmos argumentos.
 - Vitest: `npx vitest related <arquivos> --run` no lugar do jest, com `tail -30` no log.
 - .NET: `dotnet build <solução> -nologo -v q` com `grep -E ": error "`, depois `dotnet test <projeto de teste da camada> --no-build -nologo` com `tail -15`.
 - PowerShell: troque `> "$L/x.log" 2>&1; echo "código $?"` por `*> "$env:TEMP\x.log"; "código $LASTEXITCODE"`, `tail -20` por `Get-Content ... -Tail 20` e `grep -E "x"` por `Select-String "x"`.
@@ -54,6 +57,8 @@ Leia `git diff -U0` e confira só as linhas novas:
 - Nenhuma supressão: `eslint-disable`, `@ts-ignore`, `@ts-expect-error`, `@ts-nocheck`, `as any`, `NOSONAR`, `#pragma warning disable`.
 - Nenhum `.only`, `fit`, `fdescribe`, `debugger` ou `console.log` fora de teste.
 - Nenhuma marca de conflito (`<<<<<<<`, `>>>>>>>`).
+- Nenhum comentário novo no código (`//`, `/* */`, JSDoc, `{/* */}`), inclusive em teste, se as regras do usuário ou do repo proibirem.
+- Nada que identifique agente ou ferramenta de automação (nome de agente ou de modelo, "gerado por", trailer de coautoria) em código, commit ou arquivo versionado.
 - Todo import novo existe: pacote no `package.json`, ou arquivo no disco, ou alias do `tsconfig`. Na dúvida, siga a skill `auditar-assertividade`.
 - Mudou `package.json`, lockfile, config de lint, de teste ou pipeline? Escreva `NÃO VERIFICADO: <arquivo> alterado` e confirme com o usuário se era para mexer.
 

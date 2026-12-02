@@ -23,8 +23,6 @@ Depois confira no `tsconfig.json` os valores de `strict`, `strictNullChecks` e o
 
 Regra: só importe biblioteca que apareceu nessa lista. Se existir uma skill ou cartão deste repositório, ele vale mais que este guia.
 
-Atalho opcional: se a pasta `~/.my-skills-extras` existir, `~/.my-skills-extras/engenharia-frontend/stack.sh` imprime essa lista.
-
 Depois ache um vizinho do mesmo tipo e copie o padrão dele:
 
 ```sh

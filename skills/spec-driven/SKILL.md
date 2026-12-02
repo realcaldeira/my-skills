@@ -32,7 +32,7 @@ Ao fim de cada fase e antes de trocar o status, confira em `specs/<Unidade>/` e 
 6. Com status `done`, nenhuma tarefa aberta (`- [ ]`).
 7. Cada critério tem teste marcado `[AC-n]` no escopo (`rg -n "\[AC-3\]" src`): falha em `done`, aviso em `in progress`.
 
-Não troque o status com `FALHOU`. Atalho opcional: se a pasta `~/.my-skills-extras` existir, `~/.my-skills-extras/spec-driven/spec-check.sh specs/<Unidade>` faz essa conferência.
+Não troque o status com `FALHOU`.
 
 | Fase | Só avance quando |
 |---|---|

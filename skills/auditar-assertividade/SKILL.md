@@ -7,8 +7,6 @@ description: Auditoria de assertividade antes de entregar - confere no disco cad
 
 Você confere com as suas próprias ferramentas (`rg`, leitura de arquivo, `git diff`). Nada aqui usa API externa.
 
-Atalho opcional: se a pasta `~/.my-skills-extras` existir, `node ~/.my-skills-extras/auditar-assertividade/decide.mjs evaluate-turn --response "<resumo final>"` faz as quatro conferências abaixo de uma vez e imprime `DECISAO_LOCAL`.
-
 ## 1. As quatro conferências
 
 ### Citações (crítico)

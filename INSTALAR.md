@@ -74,4 +74,4 @@ node extras/instalar.mjs --verificar  # confere a instalação
 node extras/instalar.mjs --remover    # desfaz só o que ele fez
 ```
 
-No Windows, instale antes `winget install --id Git.Git -e; winget install --id jqlang.jq -e; winget install --id OpenJS.NodeJS.LTS -e`, feche e abra o PowerShell. O instalador acha o Git Bash sozinho. As skills funcionam igual sem os extras: quando `~/.my-skills-extras` existe, elas usam o atalho; quando não existe, seguem os passos escritos.
+No Windows, instale antes `winget install --id Git.Git -e; winget install --id jqlang.jq -e; winget install --id OpenJS.NodeJS.LTS -e`, feche e abra o PowerShell. O instalador acha o Git Bash sozinho. As skills não dependem dos extras nem os citam: os extras só acrescentam a trava automática dos hooks no Codex e os comandos prontos.

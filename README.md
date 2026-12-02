@@ -249,7 +249,7 @@ Com o validador dos extras, a saída é curta, sem log bruto, e com o trecho do 
 ## Skills
 
 <p align="center">
-  <img src="docs/skills.svg" alt="As oito skills e o atalho opcional de cada uma" width="100%">
+  <img src="docs/skills.svg" alt="As oito skills e, em verde, a versão em script de cada uma nos extras" width="100%">
 </p>
 
 <details>
@@ -268,7 +268,7 @@ Com o validador dos extras, a saída é curta, sem log bruto, e com o trecho do 
 
 </details>
 
-Seguem a especificação [Agent Skills](https://agentskills.io/specification): uma pasta por skill, `SKILL.md` com `name` e `description`, `references/` opcional. Nenhuma skill depende de script: quando a pasta `~/.my-skills-extras` existe, a skill usa o atalho; quando não existe, segue os passos escritos.
+Seguem a especificação [Agent Skills](https://agentskills.io/specification): uma pasta por skill, `SKILL.md` com `name` e `description`, `references/` opcional. Nenhuma skill depende de script nem cita os extras: cada uma diz os comandos do próprio repositório que o agente roda.
 
 Este repositório é genérico. Tudo que é específico de uma empresa ou de um projeto (cartões de repo, contas, emails, skills internas) fica fora dele, em `~/.config/agent-skills/`.
 
@@ -304,7 +304,7 @@ O instalador:
 - confere `git`, `jq` e `bash` e, se faltar algum, para e mostra o comando de instalação do seu sistema;
 - liga cada pasta de `skills/` nas pastas de skills dos agentes que existem na máquina; se nenhum existir, usa `~/.agents/skills`. No Windows usa junction, que não precisa de administrador. O que já existia vai para `~/.agent-skills-backup/<data>/`;
 - liga as skills privadas de `~/.config/agent-skills/skills/`; uma skill privada com o mesmo nome de uma daqui vence;
-- liga `regras/AGENTS.md` em `~/.codex/AGENTS.md` e `extras/` em `~/.my-skills-extras`, o caminho que as skills procuram;
+- liga `regras/AGENTS.md` em `~/.codex/AGENTS.md` e `extras/` em `~/.my-skills-extras`, o caminho que os hooks usam;
 - junta os hooks de `extras/hooks/hooks.json` ao `~/.codex/hooks.json`, mantendo os hooks que já estavam lá. No Windows cada hook roda pelo Git Bash;
 - corrige fim de linha CRLF nos scripts, caso o clone tenha sido feito com `core.autocrlf`;
 - não escreve nada dentro dos seus repositórios: o cartão chega ao agente pelo hook de início de sessão. Só grava `AGENTS.override.md` nos worktrees se você criar `~/.config/agent-skills/cards-in-repos`.
@@ -342,7 +342,7 @@ Escreva a parte fixa só com o que você conferiu no código. Negue de forma lit
 | `extras/instalar.mjs` | instala em macOS, Linux e Windows; `--verificar` confere a instalação; `--remover` desinstala |
 | `extras/validar-mudanca/validate.sh quick\|full` | o roteiro da skill `validar-mudanca` em um comando |
 | `extras/auditar-assertividade/decide.mjs` | `evaluate-turn`, `check-citations` e `check-imports`: as conferências da `auditar-assertividade` |
-| `extras/engenharia-frontend/stack.sh`, `extras/fidelidade-figma/raw-values.sh`, `extras/spec-driven/spec-check.sh`, `extras/sonar-pr/sonar.sh` | atalhos das skills de mesmo nome |
+| `extras/engenharia-frontend/stack.sh`, `extras/fidelidade-figma/raw-values.sh`, `extras/spec-driven/spec-check.sh`, `extras/sonar-pr/sonar.sh` | as conferências das skills de mesmo nome, em script |
 | `extras/bin/check.sh` | valida nome, descrição e tamanho de cada skill; acusa link quebrado e cartão ausente ou defasado |
 | `extras/bin/generate-card.sh <pasta>` | imprime o cartão de um repo |
 | `extras/bin/scan-secrets.sh` | bloqueia token, arquivo de credencial e termo proibido; rodar antes de todo push |

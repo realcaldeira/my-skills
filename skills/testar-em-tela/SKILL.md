@@ -7,6 +7,10 @@ description: Sobe a aplicação local, abre a tela no navegador, executa o que o
 
 O teste em tela vem depois do `RESULTADO: OK` da skill `validar-mudanca` e termina com uma linha `TELA:`. Não diga que funciona na tela sem ter aberto a tela.
 
+## Ir até o fim
+
+Pedido de fazer é pedido de terminar. Não pare no meio para perguntar "quer que eu continue?" ou "posso seguir?": siga até a linha final. Só pare por dado que não existe no repositório, pelo mesmo erro duas vezes ou antes de gravar fora da máquina (push, PR, deploy) sem pedido; nesse caso, escreva uma linha começando com `Parei porque:` com o motivo e o que falta.
+
 ## 1. Como a aplicação sobe
 
 - Leia os `scripts` do `package.json` (`dev`, `start`, `serve`, `start:mock`, `dev:standalone`) e o README. Se houver skill ou cartão do repositório, ele diz o comando certo e vale mais que o README.

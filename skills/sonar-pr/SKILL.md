@@ -10,8 +10,6 @@ compatibility: Requer curl e, para ler o CI, gh ou az. A API exige SONAR_TOKEN n
 
 Procure no repo, nesta ordem: `sonar-project.properties`, o arquivo de configuração do pipeline (`.github/workflows/`, `azure-pipelines.yml`) e `~/.config/agent-skills/contexto.md`, se existir. Anote a chave do projeto, a organização, as exclusões e se o gate bloqueia o pipeline. Leia as exclusões antes de corrigir ou testar um arquivo: arquivo excluído não conta.
 
-Atalho opcional: se a pasta `~/.my-skills-extras` existir, `~/.my-skills-extras/sonar-pr/sonar.sh <projectKey> <número do PR> [host]` faz o passo 1 de uma vez e termina em `RESULTADO: GATE OK` ou `GATE FALHOU`.
-
 Antes de corrigir, abra `references/regras.md` (nesta skill): tabela regra → correção para as regras mais comuns e para cada condição do gate.
 
 ## Critério de pronto

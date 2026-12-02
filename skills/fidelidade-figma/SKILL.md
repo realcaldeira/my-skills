@@ -59,8 +59,6 @@ Procure valor cru nas linhas que você adicionou (`git diff -U0`, linhas com `+`
 
 Cada achado vira token do design system ou ganha um motivo escrito ("não existe token para X").
 
-Atalho opcional: se a pasta `~/.my-skills-extras` existir, `~/.my-skills-extras/fidelidade-figma/raw-values.sh` faz essa busca e termina em `RESULTADO: OK` ou `REVISAR`.
-
 Só afirme fidelidade com os três itens:
 1. Cada região medida na tela, sem diferença fora da tolerância.
 2. Nenhum valor cru nas linhas adicionadas, ou cada um justificado.
